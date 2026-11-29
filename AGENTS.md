@@ -12,9 +12,14 @@ npm run deploy                    # unit tests, then wrangler deploy
 ```
 
 Workers Builds (Worker settings, Builds) deploys pushes to `main` with an empty build command and
-`npm run deploy` as the deploy command; other branches run `npm test` only. Playwright is not part of
-the deploy gate: the Workers Builds image cannot start Chromium (no root, no system libraries). Run
-`npm run test:e2e` locally before pushing UI changes.
+`npm run deploy` as the deploy command; other branches run `npm test` only. The Workers Builds image
+cannot start Chromium (no root, no system libraries), so run `npm run test:e2e` locally before pushing
+UI changes. CI (`.github/workflows/ci.yml`) runs `npm test` and `npm run test:e2e` on every pull
+request, and the `main` ruleset requires its `test` check before a squash merge.
+
+The CSP's `style-src` has no `'unsafe-inline'`: no `style` attributes or `<style>` blocks in pages or
+generated markup. Use classes or `data-*` attributes with CSS, or set `element.style` from code.
+`tests/csp.test.js` checks it.
 
 `allowScripts` in `package.json` pins the `esbuild` and `workerd` versions whose install scripts npm
 may run. Update it when a Wrangler upgrade changes those versions.

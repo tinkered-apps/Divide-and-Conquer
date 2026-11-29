@@ -56,7 +56,7 @@ test('static HTML fallback text matches the English catalog', () => {
 
   for (const relativePath of PAGES) {
     const html = fs.readFileSync(path.join(ROOT, relativePath), 'utf8');
-    assert.match(html, /<html lang="en">/, `${relativePath} is not lang="en"`);
+    assert.match(html, /<html lang="en"[ >]/, `${relativePath} is not lang="en"`);
     for (const [, , key, text] of html.matchAll(textPattern)) {
       assert.equal(text.trim(), escape(TRANSLATIONS.en[key]), `${relativePath}: fallback for ${key}`);
     }

@@ -1,8 +1,12 @@
 /* ===================================================
    GAME — Shared game styles
-   Requires --game-color to be
-   defined on :root by each game's HTML <style> block.
+   Requires --game-color and --game-glyph, set below from the
+   data-game attribute on each game page's <html>. The CSP allows
+   no inline styles, so they cannot live in a <style> block.
    =================================================== */
+:root[data-game="division"] { --game-color: var(--color-teal); --game-glyph: "÷"; }
+:root[data-game="missing-factor"] { --game-color: var(--color-violet); --game-glyph: "?"; }
+:root[data-game="multiplication"] { --game-color: var(--color-accent); --game-glyph: "×"; }
 
 /* ─── Layout ─────────────────────────────────────── */
 html, body {

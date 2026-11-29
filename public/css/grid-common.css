@@ -212,6 +212,12 @@
   border-radius: 3px;
   flex-shrink: 0;
 }
+.legend-dot--none     { background: var(--state-none-bg); }
+.legend-dot--mastered { background: var(--state-mastered-bg); }
+.legend-dot--due {
+  background-color: var(--state-due-bg);
+  background-image: repeating-linear-gradient(-45deg, var(--state-stripe) 0 2px, transparent 2px 6px);
+}
 
 /* Progress: cell states. Colour and weight both come from the shared
    --state-* and --weight-* tokens in style.css. */
@@ -261,6 +267,8 @@
   z-index: 100;
   padding: var(--space-md);
 }
+#cell-modal[hidden] { display: none; }
+
 #cell-modal-box {
   position: relative;
   background: var(--color-paper-raised);
