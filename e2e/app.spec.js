@@ -323,6 +323,7 @@ test('the footer credits Kuba and the page logs no errors', async ({ page }) => 
 
   const response = await page.goto('/');
   expect(response.headers()['content-security-policy']).toContain("default-src 'self'");
+  expect(response.headers()['content-security-policy']).not.toContain('unsafe-inline');
   await addLearner(page);
   const credit = page.locator('.footer-credit');
   await expect(credit).toHaveText(`Divide & Conquer v${APP_VERSION} by Kuba · tinkered.app · Privacy`);

@@ -658,6 +658,14 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; font-wei
 .tool-tile--lg   { grid-column: span 3; }
 .tool-tile--wide { grid-column: 1 / -1; min-height: clamp(100px, 18vh, 200px); }
 
+/* Each tile's colour and entry order (no style attributes: the CSP allows none) */
+.tool-tile--mult { --i: 0; --tile-bg: var(--tile-mult); --tile-fg: var(--tile-mult-ink); }
+.tool-tile--div { --i: 1; --tile-bg: var(--tile-div); --tile-fg: var(--tile-div-ink); }
+.tool-tile--miss { --i: 2; --tile-bg: var(--tile-miss); --tile-fg: var(--tile-miss-ink); }
+.tool-tile--review { --i: 3; --tile-bg: var(--tile-review); --tile-fg: var(--tile-review-ink); }
+.tool-tile--review-2 { --i: 4; --tile-bg: var(--tile-review-2); --tile-fg: var(--tile-review-2-ink); }
+.tool-tile--progress { --i: 5; --tile-bg: var(--tile-progress); --tile-fg: var(--tile-progress-ink); }
+
 .tool-tile:hover {
   transform: translateY(-4px);
 }

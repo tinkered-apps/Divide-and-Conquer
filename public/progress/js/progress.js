@@ -16,15 +16,15 @@
   let previousFocus = null;
 
   function closeCellModal() {
-    if (modal.style.display === 'none') return;
-    modal.style.display = 'none';
+    if (modal.hidden) return;
+    modal.hidden = true;
     pageContent.inert = false;
     pageNav.inert = false;
     previousFocus?.focus();
   }
 
   function showCellModal(expression, result, stat) {
-    if (modal.style.display === 'none') previousFocus = document.activeElement;
+    if (modal.hidden) previousFocus = document.activeElement;
     currentModal = { expression, result, stat };
     const correct = stat?.correct || 0;
     const incorrect = stat?.incorrect || 0;
@@ -54,7 +54,7 @@
       none.style.display = 'block';
       none.textContent = I18N.t('progress.notPracticed');
     }
-    modal.style.display = 'flex';
+    modal.hidden = false;
     pageContent.inert = true;
     pageNav.inert = true;
     closeButton.focus();
@@ -183,7 +183,7 @@
     if (event.target === modal) closeCellModal();
   });
   document.addEventListener('keydown', event => {
-    if (modal.style.display === 'none') return;
+    if (modal.hidden) return;
     if (event.key === 'Escape') {
       event.preventDefault();
       closeCellModal();
@@ -199,7 +199,7 @@
         `${cell.dataset.expression}, ${I18N.t(STATUS_KEYS[cell.dataset.progress])}`
       );
     });
-    if (modal.style.display !== 'none' && currentModal) {
+    if (!modal.hidden && currentModal) {
       showCellModal(currentModal.expression, currentModal.result, currentModal.stat);
     }
   });
